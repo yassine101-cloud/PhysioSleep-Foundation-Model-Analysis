@@ -1,0 +1,58 @@
+[project]
+name = "sleepfm-pipeline"
+version = "1.2.0"
+description = "Reproduction et évaluation de SleepFM (modèle fondamental du sommeil) : embeddings figés et sondes, stadification 5 classes sur PhysioNet 2018, comparaison à OSF et estimation de l'IAH (apnée du sommeil) contrôlée sur des cohortes externes."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Marc Su" }]
+license = { file = "LICENSE" }
+# Dépendances de l'application (les mêmes que le paquet Windows, scripts/build_windows.py) ; la recherche ajoute
+# requirements.txt, requirements-respiratory.txt et requirements-yasa.txt.
+dependencies = [
+    "numpy>=1.24,<3",
+    "scipy>=1.10,<2",
+    "torch>=2.2,<3",
+    "matplotlib>=3.8,<4",
+    "threadpoolctl>=3,<4",
+    "einops>=0.6,<1",
+    "h5py>=3.8,<4",
+    "mne>=1.6,<2",
+    "tqdm>=4.60,<5",
+]
+
+[project.scripts]
+sleepfm-check = "scripts.check_centre_edf:main"
+sleepfm-predict = "scripts.predict_centre_osf:main"
+sleepfm-oximeter = "scripts.estimate_ahi_oximeter:command"
+sleepfm-recalibrate = "scripts.recalibrate_oximeter:command"
+
+[project.gui-scripts]
+sleepfm-desktop = "scripts.sleepfm_desktop:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+# Paquets d'espace de noms `src` et `scripts`, gardés tels quels : les imports `from src...` et `from scripts...`
+# du dépôt marchent aussi une fois installés. Les modèles ne sont pas dans la roue (voir docs/PREDICTION_EDF.md).
+where = ["."]
+include = ["src", "src.*", "scripts"]
+namespaces = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["third_party", "data", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Ces points d'entrée ajoutent la racine du dépôt à sys.path avant d'importer src/
+"run_baseline.py" = ["E402"]
+"scripts/*" = ["E402"]
+"tests/*" = ["E402"]
+
+[tool.pytest.ini_options]
+markers = ["slow: bout-en-bout sur données synthétiques (plus lent que les tests unitaires)"]

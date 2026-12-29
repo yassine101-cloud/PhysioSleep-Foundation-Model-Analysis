@@ -1,0 +1,37 @@
+/data/
+third_party/
+checkpoints/
+*.edf
+*.edf.gz
+*.rec
+*.pt
+*.ckpt
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+/embeddings/
+.claude/settings.local.json
+
+# Consignes locales des agents, audit et documents confidentiels (jamais versionnés)
+/AGENTS.md
+/docs/AUDIT*.md
+/prive/
+
+# Évaluations externes : exports par sujet (NSRR, PSG-Audio), jamais versionnés
+/results/nsrr_ahi*
+/results/psgaudio_ahi*
+
+# Listes d'identifiants NSRR : hors du dépôt (accord NSRR, section 5) ; empreintes dans configs/NSRR_LISTES.md
+/configs/nsrr_mesa_subjects.json
+/configs/nsrr_mesa_rattrapage.json
+/configs/mesa_staging_split.json
+/configs/nsrr_shhs1_subjects.json
+/configs/nsrr_shhs1_sample1600.json
+/configs/nsrr_shhs1_eval800.json
+/configs/faisabilite_spo2_nights.json
+/configs/mesa_staging_reduced.json
+# Construction du paquet Python (pip wheel)
+/build/
+/*.egg-info/
