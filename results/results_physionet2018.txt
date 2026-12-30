@@ -1,0 +1,8 @@
+Embeddings sur : cuda
+============================================================
+Données          : RÉELLES (15 sujet(s) train / 5 test, 12888 / 4295 époques)
+Checkpoint       : third_party/sleepfm/sleepfm/checkpoint/best.pt
+Accuracy         : 0.7031
+Cohen's kappa    : 0.5835
+Macro F1         : 0.6499
+============================================================
