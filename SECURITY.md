@@ -2,7 +2,7 @@
 
 ## Signaler un problème
 
-SleepFM Pipeline est un projet de recherche. Pour signaler une faille, une fuite de données ou un secret exposé,
+PhysioSleep – Foundation Model Analysis est un projet de recherche. Pour signaler une faille, une fuite de données ou un secret exposé,
 n'ouvrez pas de ticket public : utilisez le signalement privé de GitHub (onglet « Security », « Report a
 vulnerability ») s'il est proposé, ou écrivez directement au mainteneur. Une réponse est donnée
 sous 7 jours ouvrés.
