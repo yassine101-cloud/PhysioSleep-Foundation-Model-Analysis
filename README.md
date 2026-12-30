@@ -1,4 +1,4 @@
-# SleepFM Pipeline
+# PhysioSleep – Foundation Model Analysis
 
 [![CI](https://github.com/sumarc183-design/sleepfm-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/sumarc183-design/sleepfm-pipeline/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
